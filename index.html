@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="css/leaflet.css">
@@ -12,18 +12,95 @@
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="css/leaflet-measure.css">
-        <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
-        #map {
-            width: 1132px;
-            height: 665px;
-        }
-        </style>
-        <title></title>
+:root{--green:#123d32;--green2:#1c5a49;--mint:#e8f1ec;--ink:#1c2925;--muted:#65736d;--line:#dce5df;--paper:#f4f7f4;--white:#fff;--gold:#f0b44b;--shadow:0 8px 24px rgba(21,49,39,.08)}
+*{box-sizing:border-box}
+/* Perbaikan scroll halaman: override overflow:hidden bawaan qgis2web */
+html{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:auto;scroll-padding-top:88px}
+body{height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:visible!important;margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;touch-action:pan-y}
+#map{overflow:hidden!important;touch-action:pan-x pan-y pinch-zoom}
+.topbar{position:sticky;top:0;z-index:1500;background:var(--green);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.14)}.top-inner{max-width:1440px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:40px;height:40px;border-radius:12px;background:#ffffff1c;display:grid;place-items:center;font-size:21px;flex:none}.brand-title{font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1.2}.brand-sub{font-size:11px;color:#d4e4dc;margin-top:3px}.nav{display:flex;align-items:center;gap:5px}.nav a{color:#eaf3ee;text-decoration:none;padding:9px 12px;border-radius:9px;font-size:13px;font-weight:650;white-space:nowrap}.nav a:hover,.nav a.active{background:#ffffff20;color:#fff}.menu-toggle{display:none;border:1px solid #fff;background:#fff;color:#123d32;border-radius:9px;padding:9px 12px;font-size:18px;font-weight:800;cursor:pointer;min-width:44px;min-height:42px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.menu-toggle:hover,.menu-toggle:focus-visible{background:#edf4ef;outline:2px solid #f0b44b;outline-offset:2px}
+.wrap{max-width:1440px;margin:auto;padding:22px}.hero{background:linear-gradient(115deg,#123d32,#23644e);color:#fff;border-radius:18px;padding:25px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:-70px;top:-140px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#c8e0d3}.hero h1{font-size:clamp(22px,3vw,34px);line-height:1.15;margin:9px 0 8px;max-width:900px}.hero p{margin:0;color:#e1eee7;font-size:14px}.byline{margin-top:16px;padding-top:13px;border-top:1px solid #ffffff30;font-size:12px;color:#e3eee8}.section{margin-top:22px;scroll-margin-top:86px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{margin:0;font-size:20px;color:var(--green)}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:clamp(21px,2.5vw,29px);font-weight:850;color:var(--green);margin-top:5px;letter-spacing:-.03em;overflow-wrap:anywhere}.stat-unit{font-size:11px;color:var(--muted)}.stat-icon{float:right;font-size:20px;opacity:.8}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h3{font-size:15px;margin:0;color:var(--green)}.panel-body{padding:16px}.chart-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:14px}.bars{display:flex;flex-direction:column;gap:10px}.bar-row{display:grid;grid-template-columns:54px minmax(40px,1fr) 100px;gap:10px;align-items:center;cursor:pointer;padding:3px;border-radius:8px}.bar-row:hover{background:var(--mint)}.bar-name{font-size:12px;font-weight:750}.bar-track{height:13px;background:#edf1ee;border-radius:20px;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#f5d85a,#c24b20)}.bar-value{text-align:right;font-size:11px;font-weight:700;color:#52625a;font-variant-numeric:tabular-nums}.note{background:#f3f7f4;border-left:3px solid var(--green2);padding:12px 13px;border-radius:8px;color:#52625a;font-size:12px}
+.map-shell{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.map-toolbar{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.map-toolbar strong{color:var(--green);font-size:15px}.map-toolbar span{font-size:11px;color:var(--muted)}.map-actions{display:flex;gap:7px;flex-wrap:wrap}.action-btn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:8px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}.action-btn:hover{background:var(--mint)}#map{width:100%!important;height: min(72vh,760px)!important;min-height:480px;background:#e6ece8;z-index:1}.map-foot{padding:10px 14px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}.leaflet-container{font:12px/1.5 Inter,Arial,sans-serif;touch-action:pan-x pan-y}.leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:34px!important}
+.table-wrap{overflow-x:auto}table.data-table{border-collapse:collapse;width:100%;min-width:660px;font-size:12px}table.data-table th{background:#edf4ef;color:#284a3b;text-align:left;padding:11px 12px;white-space:nowrap}table.data-table td{padding:10px 12px;border-bottom:1px solid #edf1ee}table.data-table tr:hover td{background:#f7faf8}.num{text-align:right;font-variant-numeric:tabular-nums}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750;white-space:nowrap}.c1{background:#fff7a0;color:#655b00}.c2{background:#f9d45c;color:#66500a}.c3{background:#f2a72d;color:#613900}.c4{background:#b95a16;color:#fff}.c5{background:#850d0d;color:#fff}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;font:inherit;font-size:12px;max-width:100%}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.info-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.info-card h3{font-size:14px;color:var(--green);margin:0 0 9px}.info-card p,.info-card li{font-size:12px;color:#53635b}.info-card ol,.info-card ul{padding-left:18px;margin:8px 0}.formula{background:#f1f6f2;border-radius:9px;padding:12px;font-weight:750;color:var(--green);text-align:center;margin:10px 0}.legend-list{display:grid;gap:8px}.legend-item{display:flex;align-items:center;gap:9px;font-size:12px;color:#52625a}.swatch{width:22px;height:16px;border:1px solid #8885;border-radius:3px;flex:none}.footer{margin-top:26px;background:#123d32;color:#dcebe2;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px}.footer strong{color:#fff}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-layout{grid-template-columns:1fr}.nav{gap:1px}.nav a{padding:8px 9px;font-size:12px}}
+@media(max-width:680px){html{scroll-padding-top:72px}.top-inner{padding:10px 13px}.brand-mark{width:36px;height:36px}.brand-title{font-size:13px}.brand-sub{font-size:10px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#123d32;padding:8px 12px 13px;box-shadow:0 10px 16px #0002;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{display:block;color:#fff;padding:12px 13px;min-height:44px;cursor:pointer}.nav a:hover,.nav a:focus-visible,.nav a.active{background:#ffffff24;color:#fff;outline-offset:2px}.wrap{padding:13px}.hero{padding:20px 17px;border-radius:14px}.hero h1{font-size:23px}.hero p{font-size:12px}.byline{font-size:11px}.section{margin-top:17px}.section-head h2{font-size:18px}.cards{gap:9px}.stat{padding:13px;border-radius:12px}.stat-label{font-size:10px}.stat-value{font-size:22px}.stat-unit{font-size:10px}.panel-head,.panel-body{padding:12px}.map-toolbar{padding:11px 12px}#map{height:62vh!important;min-height:410px;max-height:620px}.map-toolbar strong{font-size:13px}.map-actions{width:100%}.action-btn{flex:1}.info-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:45px minmax(35px,1fr) 82px;gap:7px}.bar-value{font-size:10px}.footer{padding:15px}.leaflet-control-attribution{font-size:9px!important;max-width:70vw;white-space:normal!important}}
+@media(max-width:360px){.cards{grid-template-columns:1fr 1fr}.stat-value{font-size:19px}#map{min-height:380px}}
+</style>
+        <meta name="description" content="WebGIS persebaran timbulan sampah berdasarkan RW di Kelurahan Sidotopo, Kecamatan Semampir, Kota Surabaya. Data 2026.">
+        <meta name="theme-color" content="#123d32">
+        <title>WebGIS Timbulan Sampah | Kelurahan Sidotopo</title>
     </head>
     <body>
-        <div id="map">
+      <header class="topbar">
+        <div class="top-inner">
+          <div class="brand"><div class="brand-mark">♻</div><div><div class="brand-title">WEBGIS TIMBULAN SAMPAH</div><div class="brand-sub">Kelurahan Sidotopo · Surabaya · Data 2026</div></div></div>
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+          <nav class="nav" id="mainNav">
+            <a href="#beranda" class="active">Beranda</a><a href="#peta">Peta Interaktif</a><a href="#data">Data RW</a><a href="#metodologi">Metodologi</a><a href="#sumber">Sumber Data</a>
+          </nav>
         </div>
+      </header>
+      <main class="wrap">
+        <section class="hero" id="beranda">
+          <div class="eyebrow">Sistem Informasi Geografis Berbasis Web · 2026</div>
+          <h1>Peta Persebaran Timbulan Sampah Berdasarkan Rukun Warga (RW)</h1>
+          <p>Kelurahan Sidotopo, Kecamatan Semampir, Kota Surabaya</p>
+          <div class="byline">Disusun oleh <strong>Ribie Dea Nanda Octavia</strong> · 24040274051 · S-1 Pendidikan Geografi, Universitas Negeri Surabaya</div>
+        </section>
+        <section class="section" aria-label="Ringkasan statistik">
+          <div class="section-head"><div><h2>Ringkasan Wilayah</h2><p>Gambaran umum data timbulan sampah tahun 2026.</p></div></div>
+          <div class="cards">
+            <article class="stat"><span class="stat-icon">♻</span><div class="stat-label">Total timbulan sampah</div><div class="stat-value" id="totalWaste">—</div><div class="stat-unit">kg/hari</div></article>
+            <article class="stat"><span class="stat-icon">👥</span><div class="stat-label">Jumlah penduduk</div><div class="stat-value" id="totalPeople">—</div><div class="stat-unit">jiwa</div></article>
+            <article class="stat"><span class="stat-icon">⌂</span><div class="stat-label">Wilayah terdata</div><div class="stat-value" id="totalRW">12 RW</div><div class="stat-unit" id="totalRT">— RT</div></article>
+            <article class="stat"><span class="stat-icon">◉</span><div class="stat-label">Timbulan per kapita</div><div class="stat-value">0,88</div><div class="stat-unit">kg/jiwa/hari (faktor estimasi)</div></article>
+          </div>
+        </section>
+        <section class="section" id="analisis">
+          <div class="section-head"><div><h2>Analisis Timbulan per RW</h2><p>Pilih salah satu batang untuk melihat lokasi RW pada peta.</p></div></div>
+          <div class="chart-layout">
+            <div class="panel"><div class="panel-head"><h3>Perbandingan Timbulan Sampah</h3><span style="font-size:11px;color:#65736d">kg/hari</span></div><div class="panel-body"><div class="bars" id="wasteBars"></div></div></div>
+            <div class="panel"><div class="panel-head"><h3>Ringkasan Klasifikasi</h3></div><div class="panel-body"><div class="legend-list">
+              <div class="legend-item"><i class="swatch c1"></i> Sangat Rendah · 524,48</div>
+              <div class="legend-item"><i class="swatch c2"></i> Rendah · 524,48–1.715,12</div>
+              <div class="legend-item"><i class="swatch c3"></i> Sedang · 1.715,12–2.684,88</div>
+              <div class="legend-item"><i class="swatch c4"></i> Tinggi · 2.684,88–3.388,88</div>
+              <div class="legend-item"><i class="swatch c5"></i> Sangat Tinggi · 3.388,88–27.309,92</div>
+            </div><div class="note" style="margin-top:14px">RW 12 memiliki timbulan tertinggi, sedangkan RW 02 memiliki timbulan terendah berdasarkan data yang dipetakan.</div></div></div>
+          </div>
+        </section>
+        <section class="section" id="peta">
+          <div class="section-head"><div><h2>Peta Interaktif</h2><p>Geser, perbesar, perkecil, dan pilih poligon RW untuk melihat atribut wilayah.</p></div></div>
+          <div class="map-shell"><div class="map-toolbar"><div><strong>Persebaran Timbulan Sampah Kelurahan Sidotopo</strong><br><span>Basemap citra satelit · Batas administrasi RW</span></div><div class="map-actions"><button class="action-btn" id="fitMap">⌖ Tampilkan seluruh RW</button><button class="action-btn" id="zoomIn">＋ Perbesar</button><button class="action-btn" id="zoomOut">－ Perkecil</button></div></div><div id="map"></div><div class="map-foot">Sumber basemap: Esri World Imagery. Klik poligon RW untuk melihat informasi atribut. Peta memerlukan koneksi internet untuk memuat citra satelit.</div></div>
+        </section>
+        <section class="section" id="data">
+          <div class="section-head"><div><h2>Tabel Data Timbulan Sampah</h2><p>Data atribut per RW yang digunakan dalam visualisasi peta.</p></div><div class="filters"><input id="rwSearch" type="search" placeholder="Cari RW…" aria-label="Cari RW"><select id="categoryFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option><option>Sangat Rendah</option><option>Rendah</option><option>Sedang</option><option>Tinggi</option><option>Sangat Tinggi</option></select></div></div>
+          <div class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>RW</th><th class="num">Jumlah jiwa</th><th class="num">Timbulan (kg/hari)</th><th class="num">Per kapita</th><th class="num">Kontribusi</th><th>Kategori</th></tr></thead><tbody id="rwTable"></tbody></table></div></div>
+        </section>
+        <section class="section" id="metodologi">
+          <div class="section-head"><div><h2>Metodologi</h2><p>Tahapan pengolahan data dan pendekatan analisis spasial.</p></div></div>
+          <div class="info-grid">
+            <article class="info-card"><h3>1. Pengumpulan dan persiapan data</h3><p>Menggunakan data batas administrasi RW, jumlah penduduk, dan atribut timbulan sampah Kelurahan Sidotopo tahun 2026. Data disiapkan dan disesuaikan berdasarkan identitas RW.</p></article>
+            <article class="info-card"><h3>2. Penggabungan data spasial</h3><p>Data atribut dihubungkan dengan poligon batas RW melalui identitas/nama RW sehingga setiap wilayah memiliki informasi jumlah penduduk dan timbulan sampah.</p></article>
+            <article class="info-card"><h3>3. Perhitungan timbulan</h3><p>Estimasi timbulan dihitung dengan mengalikan jumlah penduduk dengan faktor timbulan per kapita 0,88 kg/jiwa/hari.</p><div class="formula">T = P × 0,88 kg/jiwa/hari</div><p>T = estimasi timbulan (kg/hari); P = jumlah penduduk (jiwa).</p></article>
+            <article class="info-card"><h3>4. Kontribusi dan klasifikasi</h3><p>Kontribusi dihitung dari persentase timbulan setiap RW terhadap total timbulan seluruh RW. Nilai timbulan kemudian dikelompokkan menjadi lima kelas menggunakan metode Natural Breaks (Jenks) dan divisualisasikan dengan simbolisasi bertingkat.</p><div class="formula">Kontribusi = (Timbulan RW ÷ Total timbulan) × 100%</div></article>
+            <article class="info-card"><h3>5. Penyajian WebGIS</h3><p>Data poligon ditampilkan menggunakan Leaflet dengan basemap citra satelit Esri. Pengguna dapat menggeser peta, mengubah skala, memilih layer, serta membuka popup atribut pada setiap RW.</p></article>
+            <article class="info-card"><h3>Catatan interpretasi</h3><p>Angka timbulan pada dashboard mengikuti atribut TIMBULAN_E pada data yang dipetakan. Nilai 0,88 kg/jiwa/hari merupakan faktor estimasi yang digunakan dalam perhitungan, bukan hasil penimbangan langsung untuk setiap rumah.</p></article>
+          </div>
+        </section>
+        <section class="section" id="sumber">
+          <div class="section-head"><div><h2>Sumber Data dan Informasi Peta</h2><p>Referensi data serta informasi teknis pemetaan.</p></div></div>
+          <div class="info-grid">
+            <article class="info-card"><h3>Sumber data</h3><ul><li>Batas Kota Surabaya: Ina-Geoportal.</li><li>Batas RW: LapakGIS.</li><li>Data timbulan sampah: Dinas Lingkungan Hidup Kota Surabaya.</li><li>Basemap: Esri World Imagery.</li></ul></article>
+            <article class="info-card"><h3>Informasi teknis</h3><ul><li>Wilayah: Kelurahan Sidotopo, Kecamatan Semampir, Kota Surabaya.</li><li>Periode data: 2026.</li><li>Sistem referensi: WGS 1984 / UTM Zona 49S.</li><li>Unit timbulan: kilogram per hari (kg/hari).</li><li>Unit per kapita: kilogram per jiwa per hari (kg/jiwa/hari).</li></ul></article>
+          </div>
+        </section>
+        <footer class="footer"><div><strong>WEBGIS TIMBULAN SAMPAH KELURAHAN SIDOTOPO</strong><br>Disusun oleh Ribie Dea Nanda Octavia · 24040274051</div><div>S-1 Pendidikan Geografi<br>Universitas Negeri Surabaya · 2026</div></footer>
+      </main>
+      
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
@@ -511,6 +588,37 @@
             resetLabels([layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1,layer_Surabaya_2]);
         });
         </script>
-        <script src="./custom_code/custom.js"></script>
+        <script src="custom_code/custom.js"></script>
+
+        <script>
+(function(){
+  const features = (window.json_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1 && window.json_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1.features) || [];
+  const fmt = (n,d=2) => Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const props = features.map(f=>f.properties);
+  const totalWaste = props.reduce((a,p)=>a+Number(p.TIMBULAN_E||0),0);
+  const totalPeople = props.reduce((a,p)=>a+Number(p.JUMLAH_JIW||0),0);
+  const totalRT = props.reduce((a,p)=>a+Number(p.JUMLAH_RT||0),0);
+  document.getElementById('totalWaste').textContent=fmt(totalWaste,2);
+  document.getElementById('totalPeople').textContent=fmt(totalPeople,0);
+  document.getElementById('totalRW').textContent=features.length+' RW';
+  document.getElementById('totalRT').textContent=fmt(totalRT,0)+' RT';
+  function category(v){if(v<=524.48)return 'Sangat Rendah';if(v<=1715.12)return 'Rendah';if(v<=2684.88)return 'Sedang';if(v<=3388.88)return 'Tinggi';return 'Sangat Tinggi'}
+  function catClass(c){return {'Sangat Rendah':'c1','Rendah':'c2','Sedang':'c3','Tinggi':'c4','Sangat Tinggi':'c5'}[c]||'c1'}
+  const sorted=[...props].sort((a,b)=>Number(b.TIMBULAN_E)-Number(a.TIMBULAN_E));
+  const max=Math.max(...sorted.map(p=>Number(p.TIMBULAN_E)||0));
+  const bars=document.getElementById('wasteBars');
+  sorted.forEach(p=>{const v=Number(p.TIMBULAN_E)||0;const row=document.createElement('button');row.type='button';row.className='bar-row';row.innerHTML='<span class="bar-name"></span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(2,v/max*100)+'%"></span></span><span class="bar-value">'+fmt(v,2)+'</span>';row.querySelector('.bar-name').textContent=p.NAMA_RW||p.RW_JOIN||'RW';row.setAttribute('aria-label','Lihat '+(p.NAMA_RW||'RW')+' pada peta');row.addEventListener('click',()=>focusRW(p));bars.appendChild(row)});
+  const table=document.getElementById('rwTable');
+  function renderTable(){const q=document.getElementById('rwSearch').value.trim().toLowerCase();const c=document.getElementById('categoryFilter').value;table.innerHTML='';props.slice().sort((a,b)=>Number(a.RW_NO)-Number(b.RW_NO)).filter(p=>(String(p.NAMA_RW||'').toLowerCase().includes(q)||String(p.RW_JOIN||'').toLowerCase().includes(q))&&(c==='all'||category(Number(p.TIMBULAN_E))===c)).forEach(p=>{const tr=document.createElement('tr');const cat=category(Number(p.TIMBULAN_E));const vals=[p.NAMA_RW||p.RW_JOIN,fmt(p.JUMLAH_JIW,0),fmt(p.TIMBULAN_E,2),fmt(p.PERKAPITA,2),fmt(p.KONTRIBUSI,3)+'%',cat];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i>0&&i<5)td.className='num';if(i===5){const span=document.createElement('span');span.className='pill '+catClass(cat);span.textContent=cat;td.appendChild(span)}tr.appendChild(td)});tr.style.cursor='pointer';tr.title='Klik untuk menyorot wilayah pada peta';tr.addEventListener('click',()=>focusRW(p));table.appendChild(tr)});if(!table.children.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="6" style="text-align:center;padding:22px;color:#65736d">Tidak ada data yang sesuai.</td>';table.appendChild(tr)}}
+  document.getElementById('rwSearch').addEventListener('input',renderTable);document.getElementById('categoryFilter').addEventListener('change',renderTable);renderTable();
+  function findLayer(p){if(!window.layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1)return null;let found=null;window.layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1.eachLayer(l=>{if(l.feature&&l.feature.properties&&String(l.feature.properties.RW_NO)===String(p.RW_NO))found=l});return found}
+  function focusRW(p){const l=findLayer(p);document.getElementById('peta').scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(l&&window.map){map.fitBounds(l.getBounds(),{maxZoom:18,padding:[25,25]});setTimeout(()=>l.openPopup(),450)}},350)}
+  document.getElementById('fitMap').addEventListener('click',()=>{if(window.map&&window.layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1)map.fitBounds(layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1.getBounds(),{padding:[20,20]})});
+  document.getElementById('zoomIn').addEventListener('click',()=>window.map&&map.zoomIn());document.getElementById('zoomOut').addEventListener('click',()=>window.map&&map.zoomOut());
+  const menu=document.getElementById('mainNav'),toggle=document.getElementById('menuToggle');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';menu.querySelectorAll('a').forEach(x=>x.classList.remove('active'));a.classList.add('active');if(a.getAttribute('href')==='#peta')setTimeout(()=>window.map&&map.invalidateSize(),350)}));
+  window.addEventListener('resize',()=>{if(window.map)setTimeout(()=>map.invalidateSize(),150)});
+  window.addEventListener('load',()=>{if(window.map){setTimeout(()=>{map.invalidateSize();if(window.layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1)map.fitBounds(layer_PETAPERSEBARANTIMBULANSAMPAHKELURAHANSIDOTOPO_1.getBounds(),{padding:[18,18]})},300)}});
+})();
+</script>
     </body>
 </html>
