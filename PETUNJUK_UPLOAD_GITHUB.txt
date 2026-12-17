@@ -1,0 +1,11 @@
+WEBGIS RESPONSIVE - KELURAHAN SIDOTOPO
+
+1. Ekstrak ZIP ini.
+2. Unggah SELURUH ISI folder ini ke root repository GitHub Pages yang sama.
+3. Timpa index.html dan file/folder yang sama; pertahankan seluruh folder css, data, js, dan legend.
+4. Commit changes ke branch main.
+5. Pastikan Settings > Pages menggunakan main / (root).
+6. Tunggu deployment, lalu buka website dan refresh dengan Ctrl+F5.
+
+Dashboard memiliki menu Beranda, Peta Interaktif, Data RW, Metodologi, dan Sumber Data.
+Tampilan responsif untuk laptop dan HP. Peta memakai Leaflet dan Esri World Imagery; koneksi internet diperlukan untuk basemap.
